@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Elysia Perps — Frontend
 
-## Getting Started
+Web frontend for **Elysia Perps**, a perpetual DEX interface built for the
+**Giwa** network. It covers the trading experience (markets, order entry,
+positions, deposits/withdrawals) and the project-facing landing flows
+(**List a project**, **Whitelabel**).
 
-First, run the development server:
+> ELYSIA builds RWA perpetual DEX modules. It does not operate any exchange or
+> act as a counterparty to trades.
+
+## Tech stack
+
+- **Next.js 16** (App Router, Turbopack) + **React** + **TypeScript**
+- **wagmi** + **Reown AppKit** for wallet connection (EVM testnets)
+- **TanStack Query** for server state, **Zustand** for local stores
+- **Tailwind CSS v4** + **Radix UI** primitives
+- **Zod** for shared client/server validation
+- **AWS SES** (`@aws-sdk/client-sesv2`) for the contact-form API route
+
+## Getting started
+
+Prerequisites: **Node 20+** and **pnpm**.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+No environment variables are required to boot — sensible defaults are used, and
+wallet/analytics features simply stay inert until configured.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### What runs without a backend
 
-## Learn More
+Some pages are **self-contained** and render fully with just `pnpm dev`:
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Standalone? | Notes |
+|-------|-------------|-------|
+| `/list-a-project` | ✅ Yes | Project listing inquiry page + form |
+| `/whitelabel` | ✅ Yes | Whitelabel inquiry page + form |
+| `/trade`, `/trade/[market]` | ⚠️ No | Needs the trading backend (REST + WebSocket); without it, shows a "servers unavailable" screen |
+| `/pools`, `/stats`, `/points`, `/staking`, `/get-el` | ⚠️ No | Backend-dependent data |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Wallet connection, deposits, and order placement require a configured RPC,
+wallet project id, and a running backend.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment
 
-## Deploy on Vercel
+Copy the example file and fill in what you need:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+cp .env.example .env.local
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All variables are documented in [`.env.example`](./.env.example). Highlights:
+
+- `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CANDLE_API_URL` — trading backend endpoints
+- `NEXT_PUBLIC_REOWN_PROJECT_ID` — wallet (Reown/WalletConnect) project id
+- `NEXT_PUBLIC_ARBITRUM_SEPOLIA_RPC_URL` — RPC endpoint (falls back to the public one)
+- `SES_ACCESS_KEY_ID`, `SES_SECRET_ACCESS_KEY` — **server-only** secrets for the
+  contact form; when unset the form fails closed (no mail is sent)
+
+> Never prefix a secret with `NEXT_PUBLIC_` — that ships it to the browser.
+
+## Networks (testnet)
+
+Runs against testnets. Active collateral is **USDC** and **EL** on **Giwa
+Sepolia**; Sepolia is used as the login-anchor chain.
+
+## Scripts
+
+```bash
+pnpm dev      # start the dev server
+pnpm build    # production build (also type-checks)
+pnpm start    # serve the production build
+pnpm lint     # eslint
+```
+
+## Project structure
+
+```
+app/            # App Router routes (pages + API routes under app/api)
+components/     # UI components
+lib/            # config, hooks, contracts, analytics, utilities
+public/         # static assets
+```
