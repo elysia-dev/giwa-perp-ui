@@ -1,40 +1,20 @@
 import { networkConfig } from "@network-config"
 
 /**
- * Single source of truth for "which family of chains does this build talk
- * to" — driven by the build-time public env `NEXT_PUBLIC_NETWORK`.
- *
- * | env value     | mode    | Wallet network(s)                 | Deposit collateral |
- * | ------------- | ------- | --------------------------------- | ------------------ |
- * | `mainnet`     | mainnet | Ethereum mainnet (chain id 1)     | EL only (MockEL @ `0x9B08…3723`) |
- * | anything else | testnet | Sepolia + Arbitrum Sepolia        | EL, USDT (Sepolia), ARB (ArbSep) |
- *
- * Deploy expectation: staging sets `NEXT_PUBLIC_NETWORK=mainnet`; dev / v0 /
- * local leave it unset (or `=testnet`) and keep using testnet rails. Flipping
- * a single deploy env switch is the *only* thing that should be needed to
- * move an environment between testnet and mainnet — every other file in
- * `lib/constants/`, `lib/contracts/`, and the wallet provider reads from
- * this module to stay aligned.
+ * Single source of truth for which family of chains this build talks to.
+ * This build targets testnet only (Sepolia + Giwa Sepolia). `IS_MAINNET` is
+ * kept as a constant `false` so callers that branch testnet/livenet behavior
+ * keep compiling without change.
  */
-const RAW = process.env.NEXT_PUBLIC_NETWORK
-
-export const IS_MAINNET = RAW === "mainnet"
-export const NETWORK_MODE: "mainnet" | "testnet" = IS_MAINNET
-  ? "mainnet"
-  : "testnet"
+export const IS_MAINNET = false
+export const NETWORK_MODE = "testnet" as const
 
 /**
  * Chain id used as a fallback / "primary" anchor when an asset doesn't have
  * an explicit `ASSET_ID_TO_CHAIN_ID` entry (unknown asset, dropdown default
- * before pair data arrives, …) and as the canonical "right network" for
- * the connected wallet in the current mode.
- *
- * - mainnet mode → `1` (Ethereum mainnet)
- * - testnet mode → `11155111` (Sepolia)
- *
- * Note: Arbitrum Sepolia is also "supported" in testnet mode for ARB
- * deposits, but it's a secondary deposit chain; the *primary* (default)
- * chain remains Sepolia.
+ * before pair data arrives, …) and as the canonical "right network" for the
+ * connected wallet. This build is testnet-only, so it is `11155111` (Sepolia),
+ * the login-anchor chain.
  */
 export const PRIMARY_CHAIN_ID = networkConfig.primaryChainId
 

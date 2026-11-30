@@ -37,9 +37,6 @@ import { useAuth } from "@/lib/hooks/useAuth"
 import { useMintToken } from "@/lib/hooks/useMintToken"
 import { DepositModal } from "@/components/deposit-modal"
 import { WithdrawModal } from "@/components/withdraw-modal"
-import { XamanConnectModal } from "@/components/xaman-connect-modal"
-import { XrplDepositModal } from "@/components/xrpl-deposit-modal"
-import { XrplWithdrawModal } from "@/components/xrpl-withdraw-modal"
 import { MintModal } from "@/components/mint-modal"
 import { AuthModal } from "@/components/auth-modal"
 import { AssumeInsuranceFundModal } from "@/components/modals/AssumeInsuranceFundModal"
@@ -67,8 +64,6 @@ import {
   ASSET_ID_TO_CHAIN_ID,
 } from "@/lib/contracts/addresses"
 import { PRIMARY_CHAIN_ID, SHOW_TEST_UI } from "@/lib/constants/network"
-import { ASSET_IDS } from "@/lib/constants/assets"
-import { XRPL_COLLATERAL_ASSET_ID } from "@/lib/config/markets"
 import { formatAddress } from "@/lib/utils"
 
 function MintButton({ address }: { address: `0x${string}` }) {
@@ -225,30 +220,11 @@ export function Header() {
   const l1Address = accountData?.accounts?.[0]?.l1_address
   const isInsuranceFund =
     l1Address === "0x0000000000000000000000000000000000000000"
-  // The XRPL wallet behind this session: the one it signed in with, which is
-  // not `l1_address` when the wallet is linked to an account with an EVM
-  // address.
-  const xrplAddress = [
-    accountData?.accounts?.[0]?.signed_in_with,
-    l1Address,
-  ].find((a) => a?.startsWith("r"))
-  // XRPL (Xaman) session (ELP-520): a session with no wagmi wallet behind it.
-  // Xaman is the only way to open one here besides the Insurance Fund. The
-  // address is NOT the test: an XRPL wallet linked to an account that also has
-  // an EVM address signs in as that account, and `l1_address` is then the EVM
-  // one. `status` rather than `isConnected`, so a wallet that is merely
-  // reconnecting after a reload does not read as an XRPL session.
-  const isXrplSession =
-    XRPL_COLLATERAL_ASSET_ID != null &&
-    isAuthenticated &&
-    status === "disconnected" &&
-    !!l1Address &&
-    !isInsuranceFund
   // Multi-token + multi-chain (ELP-133 / ELP-230): wallet + perp balances
   // follow the active market's quote token, which itself lives on a specific
-  // chain (EL/USDT on Sepolia, ARB on Arbitrum Sepolia). Pin the read to
-  // *that* chain so the pill keeps showing the right balance even when the
-  // wallet is currently connected to a different network.
+  // chain (EL/USDC on Giwa Sepolia). Pin the read to *that* chain so the pill
+  // keeps showing the right balance even when the wallet is currently
+  // connected to a different network.
   const selectedPair = useSelectedPair()
   // Unknown assets fall back to the env's primary chain (Ethereum mainnet
   // in mainnet mode, Sepolia in testnet) so the read still resolves to
@@ -284,10 +260,6 @@ export function Header() {
   const [guideMenuOpen, setGuideMenuOpen] = useState(false)
   const [mobileGuideOpen, setMobileGuideOpen] = useState(false)
   const isTradingViewPage = !!pathname?.startsWith(TRADINGVIEW_PATH)
-  // XRPL (Xaman) entry points (ELP-520).
-  const [connectOpen, setConnectOpen] = useState(false)
-  const [xamanOpen, setXamanOpen] = useState(false)
-  const [xrplPopoverOpen, setXrplPopoverOpen] = useState(false)
 
   // Close mobile menu on route change; keep Guide expanded on its own page
   useEffect(() => {
@@ -312,20 +284,6 @@ export function Header() {
   const formattedPerpBalance =
     perpNum != null
       ? (Math.floor(perpNum * 100) / 100).toLocaleString("en-US", {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })
-      : "-"
-  // XRP balance for the XRPL (Xaman) session popover — the XRPL wallet holds XRP
-  // regardless of which market is selected, so it must not follow selectedPair
-  // (which defaults to an EL market and would read "… EL$").
-  const xrpAvailable = balanceData?.balances?.find(
-    (b) => b.asset_id === ASSET_IDS.XRP
-  )?.available
-  const xrpNum = xrpAvailable != null ? parseFloat(xrpAvailable) : null
-  const formattedXrpBalance =
-    xrpNum != null
-      ? (Math.floor(xrpNum * 100) / 100).toLocaleString("en-US", {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         })
@@ -437,10 +395,9 @@ export function Header() {
   // the tab.)
 
   // "Right network" = any chain this build's wallet config offers
-  // (lib/constants/wagmi#networks): mainnet mode → Ethereum mainnet; testnet
-  // mode → Sepolia / Arbitrum Sepolia / Giwa Sepolia. Derived from the shared
-  // list so adding a chain there can never leave this check stale again (Giwa
-  // deposits used to flag "Wrong Network" because this was a hardcoded
+  // (lib/constants/wagmi#networks): Sepolia / Giwa Sepolia. Derived from the
+  // shared list so adding a chain there can never leave this check stale again
+  // (Giwa deposits used to flag "Wrong Network" because this was a hardcoded
   // two-chain check).
   const isWrongNetwork = !networks.some((n) => n.id === chainId)
   const showWrongNetworkChip =
@@ -624,64 +581,7 @@ export function Header() {
                   🛡️ Insurance Fund
                   <LogOut className="h-3 w-3" />
                 </button>
-              ) : isXrplSession ? (
-                <Popover
-                  open={xrplPopoverOpen}
-                  onOpenChange={setXrplPopoverOpen}
-                >
-                  <PopoverTrigger asChild>
-                    <Button size="sm" variant="outline">
-                      {xrplAddress ? formatAddress(xrplAddress) : "Xaman"} · XRP
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent align="end" className="w-64 p-3">
-                    <div className="flex flex-col gap-1">
-                      <div className="mb-1 flex justify-between text-xs">
-                        <span className="text-muted-foreground">Available</span>
-                        <span>{formattedXrpBalance} XRP</span>
-                      </div>
-                      <div className="my-1 border-t border-border" />
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="w-full justify-start gap-2"
-                        onClick={() => {
-                          setXrplPopoverOpen(false)
-                          setDepositOpen(true)
-                        }}
-                      >
-                        <ArrowDownToLine className="h-4 w-4" />
-                        Deposit XRP
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="w-full justify-start gap-2"
-                        onClick={() => {
-                          setXrplPopoverOpen(false)
-                          setWithdrawOpen(true)
-                        }}
-                      >
-                        <ArrowUpFromLine className="h-4 w-4" />
-                        Withdraw XRP
-                      </Button>
-                      <div className="my-1 border-t border-border" />
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="w-full justify-start gap-2 text-destructive hover:text-destructive"
-                        onClick={() => {
-                          setXrplPopoverOpen(false)
-                          signOut()
-                        }}
-                      >
-                        <LogOut className="h-4 w-4" />
-                        Disconnect
-                      </Button>
-                    </div>
-                  </PopoverContent>
-                </Popover>
-              ) : XRPL_COLLATERAL_ASSET_ID == null ? (
+              ) : (
                 <Button
                   size="sm"
                   variant="outline"
@@ -690,44 +590,6 @@ export function Header() {
                 >
                   Connect
                 </Button>
-              ) : (
-                <Popover open={connectOpen} onOpenChange={setConnectOpen}>
-                  <PopoverTrigger asChild>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="max-[850px]:rounded-[6px] max-[850px]:border-[#222222] max-[850px]:px-3.5"
-                    >
-                      Connect
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent align="end" className="w-56 p-2">
-                    <div className="flex flex-col gap-1">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="w-full justify-start"
-                        onClick={() => {
-                          setConnectOpen(false)
-                          open()
-                        }}
-                      >
-                        EVM Wallet
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="w-full justify-start"
-                        onClick={() => {
-                          setConnectOpen(false)
-                          setXamanOpen(true)
-                        }}
-                      >
-                        Xaman (XRP Ledger)
-                      </Button>
-                    </div>
-                  </PopoverContent>
-                </Popover>
               )
             ) : (
               <>
@@ -989,20 +851,6 @@ export function Header() {
       <AssumeInsuranceFundModal
         open={assumeModalOpen}
         onOpenChange={setAssumeModalOpen}
-      />
-
-      {/* XRPL (Xaman) sign-in + deposit + withdraw — no wagmi wallet needed
-          (ELP-520). The modals share the deposit/withdraw-open store, so every
-          Deposit / Withdraw entry point (header, trade panel, zero-balance CTA)
-          routes to the XRPL flow while an XRPL session is active. */}
-      <XamanConnectModal open={xamanOpen} onOpenChange={setXamanOpen} />
-      <XrplDepositModal
-        open={depositOpen && isXrplSession}
-        onOpenChange={setDepositOpen}
-      />
-      <XrplWithdrawModal
-        open={withdrawOpen && isXrplSession}
-        onOpenChange={setWithdrawOpen}
       />
 
       <AuthModal

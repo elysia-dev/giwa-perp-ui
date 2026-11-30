@@ -65,26 +65,6 @@ export interface Ecosystem {
 
 const ALL_ECOSYSTEMS: Ecosystem[] = [
   {
-    id: "arbitrum",
-    name: "Arbitrum",
-    collateralToken: "ARB",
-    color: "oklch(0.70 0.16 235)",
-    logo: "/icons/collateral_logos/arbitrum_logo.svg",
-    // ARB rail is per-env:
-    //   - testnet → wired to MockARB on Arbitrum Sepolia (asset_id 11841).
-    //   - mainnet → no ARB-on-mainnet collateral deployed yet (no
-    //     Arbitrum One ElysiaPerp deployment in `contracts/deployments/`),
-    //     so `quoteAssetId` is left undefined. That makes
-    //     `market-selector-dialog`'s `resolvePair` return undefined for
-    //     every ARB symbol, which the row renderer translates into the
-    //     "Soon" pill and an inactive (non-clickable-into-trade) state.
-    // Drop this gate once an ARB-on-mainnet collateral lands.
-    // Env-gated rail: set only when the selected network config declares a
-    // live ARB collateral (testnet → MockARB 11841; mainnet → absent, so the
-    // ecosystem reads "Soon"). See ecosystemQuoteAssetIds in @network-config.
-    quoteAssetId: networkConfig.ecosystemQuoteAssetIds.arbitrum,
-  },
-  {
     id: "elysia",
     name: "Elysia",
     collateralToken: "EL",
@@ -116,18 +96,6 @@ const ALL_ECOSYSTEMS: Ecosystem[] = [
     color: "oklch(0.75 0.13 165)",
     logo: "/icons/tokens/usdt.svg",
     quoteAssetId: 825,
-  },
-  {
-    id: "xrp",
-    name: "XRP Ledger",
-    collateralToken: "XRP",
-    color: "oklch(0.60 0.03 250)",
-    logo: "/icons/tokens/xrp.svg",
-    // XRP collateral for BTC-PERP-XRP, deposited over the XRP Ledger (ELP-520).
-    // Live on testnet and mainnet builds, but not announced yet: the row
-    // reads "Soon" and still routes to BTC-PERP-XRP.
-    quoteAssetId: networkConfig.ecosystemQuoteAssetIds.xrp,
-    displaySoon: true,
   },
   {
     id: "ethereum",
@@ -173,28 +141,7 @@ const ALL_ECOSYSTEMS: Ecosystem[] = [
   },
 ]
 
-/**
- * The XRP ("XRP Ledger") ecosystem is a CONDITIONAL rail: collateral is
- * deposited through an XRPL multisig vault via Xaman, which only some networks
- * run. Where this network has no XRPL vault (`ecosystemQuoteAssetIds.xrp`
- * unset — tee-testnet/elysia_v5 is USDC-only) XRP is neither live nor a teaser,
- * so it is dropped from the registry entirely instead of rendering as a
- * selectable "Soon" collateral. Mainnet/dev/testnet keep it (xrp = 52). The
- * Xaman deposit/withdraw UI is independently gated by XRPL_COLLATERAL_ASSET_ID
- * (the same value), so it is already off wherever this is unset.
- */
-export const ECOSYSTEMS: Ecosystem[] = ALL_ECOSYSTEMS.filter(
-  (e) => e.id !== "xrp" || networkConfig.ecosystemQuoteAssetIds.xrp != null
-)
-
-/**
- * Asset id of the XRP Ledger collateral, or undefined where this network has
- * no XRPL rail. XRP is deposited and withdrawn over the XRP Ledger with Xaman,
- * so it never appears in the EVM collateral lists; this is what turns the
- * Xaman entry points and the XRP collateral on.
- */
-export const XRPL_COLLATERAL_ASSET_ID: number | undefined =
-  networkConfig.ecosystemQuoteAssetIds.xrp
+export const ECOSYSTEMS: Ecosystem[] = ALL_ECOSYSTEMS
 
 export const DEFAULT_ECOSYSTEM_ID = "elysia"
 
@@ -302,15 +249,6 @@ const ALL_EXTENDED_MARKETS: ExtendedMarket[] = [
     price: "152.40",
     change24h: "+4.12",
     volume24h: "$418M",
-    available: false,
-  },
-  {
-    symbol: "XRP-PERP",
-    name: "XRP",
-    category: "major",
-    price: "0.5234",
-    change24h: "-0.45",
-    volume24h: "$215M",
     available: false,
   },
   {

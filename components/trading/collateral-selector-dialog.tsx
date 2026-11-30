@@ -13,8 +13,6 @@ import {
 import { EcosystemLogo } from "@/components/trading/ecosystem-logo"
 import { useMarketStore, useSelectedPair } from "@/lib/stores"
 import { useMintToken } from "@/lib/hooks/useMintToken"
-import { useAccount } from "@/lib/hooks/useAccount"
-import { useXrplWalletBalance } from "@/lib/hooks/useXrplWalletBalance"
 import {
   ACTIVE_COLLATERAL_ASSET_IDS,
   ASSET_ID_TO_CHAIN_ID,
@@ -24,7 +22,6 @@ import {
 import { PRIMARY_CHAIN_ID } from "@/lib/constants/network"
 import {
   ECOSYSTEMS,
-  XRPL_COLLATERAL_ASSET_ID,
   isPairRoutable,
   type Ecosystem,
 } from "@/lib/config/markets"
@@ -87,32 +84,12 @@ export function CollateralSelectorDialog({ trigger }: Props) {
   const currentQuote = pair.quote_currency
   const base = pair.base.toUpperCase()
 
-  // XRP is held in the user's Xaman (XRP Ledger) wallet, not an EVM wallet, so
-  // its row shows the on-chain XRP balance of the wallet this session signed in
-  // with — the XRPL counterpart to the EVM rows' wallet balance. Read it from
-  // the ledger (via /api/xrpl/balance). No XRPL session → no address → no read.
-  const account = useAccount()
-  const xrplAddress = [
-    account.data?.accounts?.[0]?.signed_in_with,
-    account.data?.accounts?.[0]?.l1_address,
-  ].find((a) => a?.startsWith("r"))
-  const { data: xrpWallet } = useXrplWalletBalance(xrplAddress)
-  const xrpWalletAmount =
-    xrpWallet != null
-      ? xrpWallet.toLocaleString("en-US", { maximumFractionDigits: 2 })
-      : null
-
   // A collateral is selectable when the network config says it's active
-  // (ACTIVE_COLLATERAL_ASSET_IDS — mainnet: EL only; testnet: EL + USDT per
-  // ELP-499; retired USDC/ARB read "Soon"), isPairRoutable allows it for
-  // this base (testnet USDT is scoped to USDKRW — BTC-PERP-USDT still
-  // exists on dev but is retired), and a live pair actually exists.
+  // (ACTIVE_COLLATERAL_ASSET_IDS — EL + USDC on Giwa), isPairRoutable allows
+  // it for this base, and a live pair actually exists.
   const isLiveFor = (eco: (typeof ECOSYSTEMS)[number]) =>
     eco.quoteAssetId != null &&
-    // XRP is deposited over the XRP Ledger, not an EVM chain, so it is not in
-    // the EVM deposit list (ACTIVE_COLLATERAL_ASSET_IDS) — it has its own rail.
-    (ACTIVE_COLLATERAL_ASSET_IDS.includes(eco.quoteAssetId) ||
-      eco.quoteAssetId === XRPL_COLLATERAL_ASSET_ID) &&
+    ACTIVE_COLLATERAL_ASSET_IDS.includes(eco.quoteAssetId) &&
     isPairRoutable(base, eco.quoteAssetId) &&
     pairs.some(
       (p) =>
@@ -139,9 +116,8 @@ export function CollateralSelectorDialog({ trigger }: Props) {
       return
     }
     // Enabled rails route; so do "Soon" teasers that are actually tradable
-    // (Ecosystem.displaySoon — e.g. XRP). Prefer a pair on the current base,
-    // then fall back to the token's own market (XRP only quotes BTC-PERP-XRP,
-    // so it opens from any base). Rails with no pair at all hit the toast.
+    // (Ecosystem.displaySoon). Prefer a pair on the current base, then fall
+    // back to the token's own market. Rails with no pair at all hit the toast.
     if (
       eco.quoteAssetId != null &&
       (isLiveFor(eco) || eco.displaySoon === true)
@@ -195,7 +171,6 @@ export function CollateralSelectorDialog({ trigger }: Props) {
                 eco.quoteAssetId != null && eco.quoteAssetId === currentQuote
               }
               isLive={isLiveFor(eco)}
-              xrpWalletAmount={xrpWalletAmount}
               onSelect={() => handleSelect(eco)}
             />
           ))}
@@ -215,32 +190,20 @@ function CollateralRow({
   eco,
   isCurrent,
   isLive,
-  xrpWalletAmount,
   onSelect,
 }: {
   eco: Ecosystem
   isCurrent: boolean
   isLive: boolean
-  /** Xaman wallet XRP balance for the XRPL rail; null when unavailable. */
-  xrpWalletAmount: string | null
   onSelect: () => void
 }) {
-  // XRP lives in a Xaman (XRP Ledger) wallet, not an EVM one, so its balance is
-  // the ledger read passed in — never an ERC-20 read, which would fall back to
-  // the EL token and mislabel EL as XRP.
-  const isXrplRail =
-    eco.quoteAssetId != null && eco.quoteAssetId === XRPL_COLLATERAL_ASSET_ID
   // Only genuinely-disabled rails (no live pair, not an announced-later teaser)
-  // read "Soon" on the right. Teasers like XRP stay selectable and show their
-  // balance, with the "Soon" tag sitting next to the symbol instead.
+  // read "Soon" on the right. Teasers stay selectable and show their balance,
+  // with the "Soon" tag sitting next to the symbol instead.
   const showRightSoon = !isCurrent && !isLive && eco.displaySoon !== true
   // EVM rails read their own chain's wallet balance, and only when the row is
-  // actionable (current/live) — "Soon" rows and the XRPL rail skip the RPC.
-  const walletAmount = useEcoWalletAmount(
-    eco,
-    (isCurrent || isLive) && !isXrplRail
-  )
-  const amount = isXrplRail ? xrpWalletAmount : walletAmount
+  // actionable (current/live) — "Soon" rows skip the RPC.
+  const amount = useEcoWalletAmount(eco, isCurrent || isLive)
   return (
     <li>
       <button
@@ -255,7 +218,7 @@ function CollateralRow({
         <span className="flex min-w-0 flex-col">
           {/* Selected collateral shows in its own brand color (EL = blue),
               not a generic accent — Figma 2236-1528. An announced-later rail
-              (displaySoon — e.g. XRP) keeps the normal text color even when
+              (displaySoon) keeps the normal text color even when
               selected, so it doesn't recolor to its muted brand gray. */}
           <span className="flex items-center gap-1.5">
             <span
@@ -271,7 +234,7 @@ function CollateralRow({
               {eco.collateralToken}
             </span>
             {/* "Soon" sits right next to the symbol for rails we don't announce
-                yet but keep selectable (Ecosystem.displaySoon — e.g. XRP). It
+                yet but keep selectable (Ecosystem.displaySoon). It
                 stays even when the rail is the selected collateral. */}
             {eco.displaySoon === true && (
               <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
@@ -284,7 +247,7 @@ function CollateralRow({
           </span>
         </span>
         {/* Right side: held balance ("✓ 1,000 EL" when selected — brand check
-            + amount; live and teaser (XRP) rows show their balance), else
+            + amount; live and teaser rows show their balance), else
             "Soon" for genuinely-disabled tokens. */}
         <span className="ml-auto flex shrink-0 items-center gap-2 text-sm">
           {isCurrent && (

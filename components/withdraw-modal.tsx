@@ -97,7 +97,7 @@ export function WithdrawModal({
   })
 
   // The on-chain wallet balance lives on whichever chain owns this token —
-  // ARB lives on Arbitrum Sepolia, EL/USDT on Sepolia. We don't *need* the
+  // Each token lives on whichever chain owns it. We don't *need* the
   // value here; we just need a refetch handle to nudge the header pill
   // after the server reports a successful withdrawal.
   const tokenChainId = ASSET_ID_TO_CHAIN_ID[selectedAssetId] ?? undefined

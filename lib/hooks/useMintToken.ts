@@ -7,7 +7,6 @@ import {
 } from "wagmi"
 import { parseUnits } from "viem"
 import { CONTRACTS } from "@/lib/contracts/addresses"
-import { getFeeOverrides } from "@/lib/contracts/gas"
 import { MockTokenAbi } from "@/lib/contracts/abi/MockTokenAbi"
 import { PRIMARY_CHAIN_ID } from "@/lib/constants/network"
 
@@ -16,7 +15,7 @@ import { PRIMARY_CHAIN_ID } from "@/lib/constants/network"
  * the env's primary chain (Sepolia in testnet mode, Ethereum mainnet in
  * mainnet mode); pass `token` to mint another collateral (multi-token,
  * ELP-133) and `chainId` to mint on a different chain (multi-chain,
- * ELP-230, e.g. MockARB on Arbitrum Sepolia).
+ * ELP-230).
  *
  * `chainId` is also forwarded to the wagmi reads/writes so the hook works
  * even when the connected wallet is currently on a different network than
@@ -48,7 +47,6 @@ export function useMintToken(
       functionName: "mint",
       args: [to, parsed],
       chainId,
-      ...getFeeOverrides(chainId),
     })
   }
 

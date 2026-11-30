@@ -13,9 +13,8 @@ if (!projectId) {
   throw new Error("Project ID is not defined")
 }
 
-// The wallet network set for this build comes from the env-selected config
-// module (`@network-config`): mainnet mode → Ethereum mainnet only; testnet
-// mode → Sepolia / Arbitrum Sepolia / Giwa Sepolia. See
+// The wallet network set for this build comes from the network config module
+// (`@network-config`): Sepolia / Giwa Sepolia. See
 // lib/config/network-config.types.ts for the alias mechanism and ordering
 // notes.
 export const networks = networkConfig.appKitNetworks

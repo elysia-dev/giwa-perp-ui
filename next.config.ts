@@ -31,19 +31,10 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   turbopack: {
     resolveAlias: {
-      // Build-time selection of the network config module. Mainnet builds
-      // (staging/prod, NEXT_PUBLIC_NETWORK=mainnet) bundle ONLY the mainnet
-      // file; every other env bundles ONLY the testnet file. This is what
-      // keeps testnet chain config (Giwa RPC, mock-token addresses, …)
-      // physically OUT of production bundles — a runtime `IS_MAINNET ? A : B`
-      // ternary ships both branches because the bundler can't constant-fold
-      // a cross-module const (verified: giwa strings appeared in mainnet
-      // chunks under the old scheme). Keep in sync with the tsconfig
+      // This build targets Giwa testnet only, so the network config resolves
+      // directly to the testnet module. Keep in sync with the tsconfig
       // `@network-config` path, which exists only for type resolution.
-      "@network-config":
-        process.env.NEXT_PUBLIC_NETWORK === "mainnet"
-          ? "./lib/config/network-config.mainnet.ts"
-          : "./lib/config/network-config.testnet.ts",
+      "@network-config": "./lib/config/network-config.testnet.ts",
     },
   },
   async headers() {
@@ -72,17 +63,6 @@ const nextConfig: NextConfig = {
       {
         source: "/candle-api/:path*",
         destination: `${process.env.NEXT_PUBLIC_CANDLE_API_URL || "http://localhost:8080"}/:path*`,
-      },
-      // V0-ONLY: campaign (season points) endpoints are served by the
-      // testnet campaign service, not the v0 perp API. Env can override;
-      // must precede the generic /api rule (first-match-wins).
-      {
-        source: "/api/campaigns",
-        destination: `${process.env.NEXT_PUBLIC_CAMPAIGN_API_URL || "http://localhost:8080"}/api/v1/campaigns`,
-      },
-      {
-        source: "/api/campaigns/:path*",
-        destination: `${process.env.NEXT_PUBLIC_CAMPAIGN_API_URL || "http://localhost:8080"}/api/v1/campaigns/:path*`,
       },
       {
         source: "/api/:path*",

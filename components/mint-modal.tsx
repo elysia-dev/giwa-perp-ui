@@ -53,16 +53,10 @@ export function MintModal({ open, onOpenChange, address }: MintModalProps) {
   )
 
   // Default the picker to the *currently-traded market's* quote token,
-  // not a hardcoded EL fallback. Background: prior to this, opening Mint
-  // on a BTC-PERP-ARB chart with an Arbitrum-Sepolia wallet defaulted
-  // the picker to EL (Sepolia). Because the wallet was on the wrong
-  // chain for EL, the modal flipped into "Switch network & mint" mode —
-  // user clicks it expecting to mint ARB on the chain they're already
-  // on, but instead gets bounced to Sepolia and (if they confirm in the
-  // wallet) credited with EL they didn't ask for. The match-the-market
-  // default makes the common case (top up the collateral I'm trading)
-  // one-click, and only diverges from the wallet's chain when the user
-  // explicitly switches markets to a different collateral.
+  // not a hardcoded EL fallback. The match-the-market default makes the
+  // common case (top up the collateral I'm trading) one-click, and only
+  // diverges from the wallet's chain when the user explicitly switches
+  // markets to a different collateral.
   const pair = useSelectedPair()
   const initialAssetId = tokenIds.includes(pair.quote_currency)
     ? pair.quote_currency

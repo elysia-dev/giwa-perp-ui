@@ -10,10 +10,10 @@ import { PRIMARY_CHAIN_ID } from "./network"
 // signer and (b) binds the signature to one environment (a dev-signed login
 // cannot authenticate on prod). It MUST match the backend env's value — a
 // build-time constant, NOT the wallet's currently-connected chain. Our
-// `PRIMARY_CHAIN_ID` already encodes exactly this: mainnet → 1, testnet →
-// 11155111 (Sepolia), matching the server's `login_chain_id()` table. In
-// testnet mode a wallet connected to Arbitrum Sepolia (421614) must still sign
-// with 11155111, so we deliberately use PRIMARY_CHAIN_ID and not the live chain.
+// `PRIMARY_CHAIN_ID` already encodes exactly this: 11155111 (Sepolia),
+// matching the server's `login_chain_id()` table. A wallet connected to a
+// different chain (e.g. Giwa Sepolia) must still sign with 11155111, so we
+// deliberately use PRIMARY_CHAIN_ID and not the live chain.
 export const LOGIN_CHAIN_ID = PRIMARY_CHAIN_ID
 
 // Build the EXACT message to sign — do NOT reformat. The blank lines (`\n\n`)

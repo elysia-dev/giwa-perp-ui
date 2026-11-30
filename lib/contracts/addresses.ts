@@ -31,7 +31,7 @@ export const COLLATERAL_TOKENS = networkConfig.collateralTokens
 export const ASSET_ID_TO_CHAIN_ID = networkConfig.assetIdToChainId
 
 /**
- * Collaterals the deposit/mint UI actively OFFERS. Retired tokens (USDT/ARB)
+ * Collaterals the deposit/mint UI actively OFFERS. Retired tokens (e.g. USDT)
  * deliberately stay in `COLLATERAL_TOKENS`: deposit-history rows resolve
  * their symbol via `findCollateralByAddress`, and the withdraw modal must
  * still let users pull out balances they already hold. Filtering happens at
@@ -63,11 +63,10 @@ export function getAssetIdByTokenAddress(
  *
  * The deposit history endpoint returns `token_address` with no chain
  * hint, and a single user can have deposited on multiple chains
- * (EL/USDT on Sepolia, ARB on Arbitrum Sepolia, …). Looking up against
- * one hardcoded chain (the old `getAssetIdByTokenAddress(sepolia.id, …)`
- * pattern) misses every deposit made on the other chain and silently
- * falls back to the wrong symbol — e.g. ARB deposits being rendered as
- * "EL$" in the deposits table.
+ * (EL/USDC on Giwa Sepolia, …). Looking up against one hardcoded chain
+ * (the old `getAssetIdByTokenAddress(sepolia.id, …)` pattern) misses every
+ * deposit made on the other chain and silently falls back to the wrong
+ * symbol — e.g. deposits being rendered as "EL$" in the deposits table.
  */
 export function findCollateralByAddress(
   address: string
@@ -88,7 +87,8 @@ export function findCollateralByAddress(
  * 404 on the wrong network but at least the user gets *some* affordance
  * instead of a broken `href`. Until this helper existed every history row
  * hard-coded `https://sepolia.etherscan.io/tx/${tx_hash}`, which silently
- * sent ARB deposit/withdraw clicks to a Sepolia search that never resolved.
+ * sent off-chain-anchor deposit/withdraw clicks to a Sepolia search that
+ * never resolved.
  */
 export function getExplorerTxUrl(
   chainId: number | undefined,
@@ -111,7 +111,6 @@ export function getChainName(chainId: number | undefined): string {
  * Deposit conversion rate: how many wallet tokens equal $1 of perp
  * collateral. Mirrors the server's `rate_num/rate_den` (USD per token):
  *   EL   → $0.01/token → 100 EL  = $1
- *   ARB  → $0.10/token →  10 ARB = $1
  *   USDT/USDC → $1/token →  1:1
  * Unknown assets default to 1:1 (same as the server's default rate).
  * Pure asset-id → number data (no chain addresses), so it is env-independent
@@ -119,7 +118,6 @@ export function getChainName(chainId: number | undefined): string {
  */
 export const TOKENS_PER_DOLLAR: Record<number, number> = {
   [ASSET_IDS.EL]: 100,
-  [ASSET_IDS.ARB]: 10,
   [ASSET_IDS.USDT]: 1,
   [ASSET_IDS.USDC]: 1,
 }
@@ -131,8 +129,8 @@ export function getTokensPerDollar(assetId: number): number {
 /**
  * Minimum deposit, expressed as a $10-equivalent in wallet tokens so every
  * collateral has the same effective floor: EL 1,000 (the original hardcoded
- * minimum), ARB 100, USDT/USDC 10. Keeping it derived from the rate means a
- * new collateral only needs a TOKENS_PER_DOLLAR entry.
+ * minimum), USDT/USDC 10. Keeping it derived from the rate means a new
+ * collateral only needs a TOKENS_PER_DOLLAR entry.
  */
 const MIN_DEPOSIT_USD = 10
 

@@ -41,8 +41,8 @@ export function useOnboardingStatus(): {
   const walletHasUsdc = useWalletHasUsdc()
 
   const account = accountData?.accounts?.[0]
-  // The wallet behind the session: the account's L1 address (covers XRPL
-  // sessions with no wagmi wallet), else the connected EVM wallet.
+  // The wallet behind the session: the account's L1 address, else the
+  // connected EVM wallet.
   const ownerAddress = account?.l1_address ?? walletAddress
   const owner =
     isAuthenticated && ownerAddress ? ownerAddress.toLowerCase() : null

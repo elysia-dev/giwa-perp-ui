@@ -23,15 +23,6 @@ interface Pool {
 // chain's native asset.
 const ECOSYSTEM_VAULTS: Pool[] = [
   {
-    ecosystemId: "arbitrum",
-    name: "Arbitrum Vault",
-    asset: "ARB",
-    tvl: "$28.4M",
-    apy: "16.84",
-    volume24h: "$3.8M",
-    operator: "Foundation",
-  },
-  {
     ecosystemId: "elysia",
     name: "Elysia Vault",
     asset: "EL",

@@ -7,7 +7,6 @@ import {
   ASSET_ID_TO_CHAIN_ID,
   getExplorerTxUrl,
 } from "@/lib/contracts/addresses"
-import { IS_MAINNET } from "@/lib/constants/network"
 import type { Withdrawal, WithdrawalStatus } from "@/types"
 
 interface WithdrawalsTabProps {
@@ -133,22 +132,15 @@ export function WithdrawalsTab({
             <tbody className="relative">
               {withdrawals.map((withdrawal, index) => {
                 const status = getStatusDisplay(withdrawal.status)
-                // XRPL withdrawals (ELP-520) carry the "XRP" marker as
-                // token_address and an XRP Ledger tx hash, so the EVM
-                // chain map has no entry for them — link to the XRPL
-                // explorer directly (same rule as DepositsTab).
                 const txUrl = !withdrawal.tx_hash
                   ? null
-                  : withdrawal.token_address === "XRP"
-                    ? `https://${IS_MAINNET ? "livenet" : "testnet"}.xrpl.org/transactions/${withdrawal.tx_hash}`
-                    : getExplorerTxUrl(
-                        // Withdrawal payload already carries `asset_id`;
-                        // map it to the chain that hosts the asset. Avoids
-                        // the old hard-coded `sepolia.etherscan.io` link,
-                        // which sent ARB withdraws to the wrong explorer.
-                        ASSET_ID_TO_CHAIN_ID[withdrawal.asset_id],
-                        withdrawal.tx_hash
-                      )
+                  : getExplorerTxUrl(
+                      // Withdrawal payload already carries `asset_id`; map it
+                      // to the chain that hosts the asset. Avoids the old
+                      // hard-coded `sepolia.etherscan.io` link.
+                      ASSET_ID_TO_CHAIN_ID[withdrawal.asset_id],
+                      withdrawal.tx_hash
+                    )
 
                 return (
                   <tr

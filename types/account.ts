@@ -39,10 +39,8 @@ export interface Account {
   account_type: number
   index: number
   l1_address: string
-  /** The wallet this session signed in with, when the server records one. It
-   *  differs from `l1_address` for a linked wallet: an XRPL wallet linked to an
-   *  account with an EVM address signs in as that account, so `l1_address` is
-   *  the EVM one and this is the r-address. */
+  /** The wallet this session signed in with, when the server records one.
+   *  Can differ from `l1_address` for a linked wallet. */
   signed_in_with?: string
   total_order_count: number
   balances: TokenBalance[]

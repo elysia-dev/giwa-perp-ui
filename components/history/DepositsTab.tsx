@@ -7,7 +7,6 @@ import {
   findCollateralByAddress,
   getExplorerTxUrl,
 } from "@/lib/contracts/addresses"
-import { IS_MAINNET } from "@/lib/constants/network"
 import type { Deposit, DepositStatus } from "@/types"
 
 interface DepositsTabProps {
@@ -98,28 +97,21 @@ export function DepositsTab({
             <tbody className="relative">
               {deposits.map((deposit, index) => {
                 const status = getStatusDisplay(deposit.status)
-                // The deposit row tells us the *token contract address*
-                // and nothing about which chain it lives on. Search every
-                // registered collateral chain (Sepolia, Arbitrum Sepolia,
-                // …) for a match — the old single-chain lookup against
-                // `sepolia.id` silently rendered ARB deposits as "EL$"
-                // and pointed the tx link at the wrong block explorer.
-                // XRPL deposits carry the "XRP" marker as token_address (not an
-                // EVM contract address), so findCollateralByAddress misses and
-                // the row would read "EL$" + link to an EVM explorer. Resolve
-                // them to XRP + the XRP Ledger explorer directly.
-                const isXrpl = deposit.token_address === "XRP"
-                const collateral = isXrpl
-                  ? undefined
-                  : findCollateralByAddress(deposit.token_address)
-                const symbol = isXrpl
-                  ? "XRP"
-                  : collateral
-                    ? getAssetName(collateral.assetId)
-                    : "EL$"
-                const txUrl = isXrpl
-                  ? `https://${IS_MAINNET ? "livenet" : "testnet"}.xrpl.org/transactions/${deposit.tx_hash}`
-                  : getExplorerTxUrl(collateral?.chainId, deposit.tx_hash)
+                // The deposit row tells us the *token contract address* and
+                // nothing about which chain it lives on. Search every registered
+                // collateral chain for a match — the old single-chain lookup
+                // against `sepolia.id` silently rendered the wrong symbol and
+                // pointed the tx link at the wrong block explorer.
+                const collateral = findCollateralByAddress(
+                  deposit.token_address
+                )
+                const symbol = collateral
+                  ? getAssetName(collateral.assetId)
+                  : "EL$"
+                const txUrl = getExplorerTxUrl(
+                  collateral?.chainId,
+                  deposit.tx_hash
+                )
 
                 return (
                   <tr

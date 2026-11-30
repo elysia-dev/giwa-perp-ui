@@ -12,18 +12,9 @@ export interface CollateralToken {
 
 /**
  * Everything about "which family of chains does this build talk to", as one
- * typed object. Two implementations exist — `network-config.mainnet.ts` and
- * `network-config.testnet.ts` — and the `@network-config` alias (tsconfig
- * paths + next.config turbopack.resolveAlias) selects EXACTLY ONE at build
- * time based on `NEXT_PUBLIC_NETWORK`.
- *
- * WHY an alias instead of the old `IS_MAINNET ? A : B` ternaries: the
- * bundler does not constant-fold a cross-module runtime const, so both
- * branches shipped in every build — a mainnet (prod) bundle physically
- * contained the testnet chain registry (Giwa RPC endpoints, mock-token
- * addresses, …). With the alias the unselected config file is never part of
- * the module graph, so none of its bytes reach the other environment's
- * bundle.
+ * typed object. The implementation lives in `network-config.testnet.ts` and is
+ * reached through the `@network-config` alias (tsconfig paths +
+ * next.config turbopack.resolveAlias). This build targets Giwa testnet only.
  */
 export interface NetworkConfig {
   /** Wallet networks for BOTH the wagmi adapter and the AppKit picker —
@@ -59,6 +50,6 @@ export interface NetworkConfig {
   /** Per-chain approximate block times that differ from the 12s L1 default. */
   blockTimeMs: Record<number, number>
   /** Live quote asset_id per ecosystem id (`lib/config/markets.ts`)
-   *  for rails that are env-gated (arbitrum, usdc). Absent = "Soon". */
+   *  for rails that are env-gated (usdc). Absent = "Soon". */
   ecosystemQuoteAssetIds: Record<string, number>
 }

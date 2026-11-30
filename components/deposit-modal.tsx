@@ -39,7 +39,6 @@ import {
 } from "@/components/trading/token-picker-popover"
 import { ReceivePanel } from "@/components/trading/receive-panel"
 import { useAmountInput } from "@/lib/hooks/useAmountInput"
-import { getFeeOverrides } from "@/lib/contracts/gas"
 import { MockTokenAbi } from "@/lib/contracts/abi/MockTokenAbi"
 import { ElysiaPerpAbi } from "@/lib/contracts/abi/ElysiaPerpAbi"
 import { apiClient, ApiError } from "@/lib/api/client"
@@ -105,14 +104,8 @@ export function DepositModal({
   )
 
   // Default the token picker to the *currently-traded market's* quote
-  // collateral instead of a hardcoded EL. Background: opening Deposit on
-  // a BTC-PERP-ARB chart used to default to EL, which (a) sits on a
-  // different chain (Sepolia) than the user's wallet was almost
-  // certainly on (Arbitrum Sepolia for ARB trading), forcing an
-  // unexpected "Switch network & deposit" hop, and (b) tops up the
-  // wrong collateral even after the switch — the user wanted ARB.
-  // Matching the active market lets the common "I'm trading X, top up
-  // X" flow proceed without any chain-switch or token-picker fiddling.
+  // collateral instead of a hardcoded EL, so the common "I'm trading X, top
+  // up X" flow proceeds without any chain-switch or token-picker fiddling.
   const pair = useSelectedPair()
   const initialAssetId = tokenIds.includes(pair.quote_currency)
     ? pair.quote_currency
@@ -238,7 +231,7 @@ export function DepositModal({
   const [depositVerified, setDepositVerified] = useState(false)
 
   // Block time of the deposit's chain, for the crediting-step ETA
-  // (L1 ~12s, Arbitrum Sepolia ~300ms, Giwa Sepolia ~1s).
+  // (L1 ~12s, Giwa Sepolia ~1s).
   const creditBlockTimeMs = getBlockTimeMs(targetChainId)
 
   const addPendingDeposit = usePendingDepositStore((s) => s.addDeposit)
@@ -412,7 +405,6 @@ export function DepositModal({
       }
     }
 
-    const feeOverrides = getFeeOverrides(targetChainId)
     if (needsApproval) {
       trackApproveRequest({ amountBucket: amountBucketVal })
       approveWrite({
@@ -421,7 +413,6 @@ export function DepositModal({
         functionName: "approve",
         args: [perpAddress, parsedAmount],
         chainId: targetChainId,
-        ...feeOverrides,
       })
     } else {
       trackDepositRequest({ amountBucket: amountBucketVal })
@@ -431,7 +422,6 @@ export function DepositModal({
         functionName: "deposit",
         args: [tokenAddress, parsedAmount, 0],
         chainId: targetChainId,
-        ...feeOverrides,
       })
     }
   }, [
@@ -490,7 +480,6 @@ export function DepositModal({
             functionName: "deposit",
             args: [tokenAddress, parsedAmount, 0],
             chainId: targetChainId,
-            ...getFeeOverrides(targetChainId),
           })
           return
         }
