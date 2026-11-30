@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="432" viewBox="0 0 1728 432" fill="none">
+<g id="Brand grid" clip-path="url(#clip0_2075_9136)">
+<rect id="Rectangle" x="-112.5" y="-59.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_2" x="-112.5" y="136.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_3" x="-112.5" y="332.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_4" x="83.5" y="-59.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_5" x="83.5" y="136.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_6" x="83.5" y="332.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_7" x="279.5" y="-59.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_8" x="279.5" y="136.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_9" x="279.5" y="332.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_10" x="475.5" y="-59.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_11" x="475.5" y="136.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_12" x="475.5" y="332.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_13" x="671.5" y="-59.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_14" x="671.5" y="136.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_15" x="671.5" y="332.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_16" x="867.5" y="-59.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_17" x="867.5" y="136.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_18" x="867.5" y="332.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_19" x="1063.5" y="-59.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_20" x="1063.5" y="136.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_21" x="1063.5" y="332.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_22" x="1259.5" y="-59.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_23" x="1259.5" y="136.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_24" x="1259.5" y="332.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_25" x="1455.5" y="-59.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_26" x="1455.5" y="136.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_27" x="1455.5" y="332.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_28" x="1651.5" y="-59.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_29" x="1651.5" y="136.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Rectangle_30" x="1651.5" y="332.5" width="189" height="189" rx="29.5" stroke="#1A1A1A" />
+<rect id="Fade center" width="1728" height="432" fill="url(#paint0_radial_2075_9136)" />
+<rect id="Fade bottom" y="172" width="1728" height="260" fill="url(#paint1_linear_2075_9136)" />
+</g>
+<defs>
+<radialGradient id="paint0_radial_2075_9136" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(864 216) scale(864 216)">
+<stop stop-color="#0A0A0A" />
+<stop offset="0.45" stop-color="#0A0A0A" stop-opacity="0.85" />
+<stop offset="1" stop-color="#0A0A0A" stop-opacity="0" />
+</radialGradient>
+<linearGradient id="paint1_linear_2075_9136" x1="864" y1="172" x2="864" y2="432" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0A0A0A" stop-opacity="0" />
+<stop offset="1" stop-color="#0A0A0A" />
+</linearGradient>
+<clipPath id="clip0_2075_9136">
+<rect width="1728" height="432" fill="white" />
+</clipPath>
+</defs>
+</svg>

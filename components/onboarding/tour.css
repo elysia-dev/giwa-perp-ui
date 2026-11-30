@@ -1,0 +1,137 @@
+/* Onboarding tour (driver.js) — dark theme matching the app's popovers.
+   Scoped to `.elysia-tour` (the tour's popoverClass) so the library's
+   defaults stay untouched elsewhere. */
+.driver-popover.elysia-tour {
+  font-family: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  background-color: #121212;
+  color: #eee;
+  border: 1px solid #222;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.5);
+  max-width: 320px;
+}
+.driver-popover.elysia-tour .driver-popover-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.driver-popover.elysia-tour .driver-popover-description {
+  font-size: 13px;
+  color: #a0a0a0;
+}
+.driver-popover.elysia-tour .driver-popover-description b {
+  color: #eee;
+  font-weight: 500;
+}
+.driver-popover.elysia-tour .driver-popover-progress-text {
+  color: #808080;
+  font-size: 12px;
+}
+.driver-popover.elysia-tour .driver-popover-close-btn {
+  color: #808080;
+}
+.driver-popover.elysia-tour .driver-popover-close-btn:hover,
+.driver-popover.elysia-tour .driver-popover-close-btn:focus-visible {
+  color: #eee;
+}
+.driver-popover.elysia-tour .driver-popover-footer-btn {
+  background-color: #1a1a1a;
+  color: #eee;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  text-shadow: none;
+}
+.driver-popover.elysia-tour .driver-popover-footer-btn:hover,
+.driver-popover.elysia-tour .driver-popover-footer-btn:focus-visible {
+  background-color: #262626;
+}
+.driver-popover.elysia-tour .driver-popover-next-btn {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.driver-popover.elysia-tour .driver-popover-next-btn:hover,
+.driver-popover.elysia-tour .driver-popover-next-btn:focus-visible {
+  background-color: var(--primary);
+  opacity: 0.9;
+}
+.driver-popover.elysia-tour .driver-popover-arrow-side-left {
+  border-left-color: #121212;
+}
+.driver-popover.elysia-tour .driver-popover-arrow-side-right {
+  border-right-color: #121212;
+}
+.driver-popover.elysia-tour .driver-popover-arrow-side-top {
+  border-top-color: #121212;
+}
+.driver-popover.elysia-tour .driver-popover-arrow-side-bottom {
+  border-bottom-color: #121212;
+}
+
+/* Onboarding checklist (driver.js/checklist) — same dark palette, scoped to
+   `.elysia-checklist` (the checklist's className). */
+.driver-checklist.elysia-checklist {
+  --driver-checklist-color: var(--primary);
+  font-family: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  color: #eee;
+}
+/* Mobile: clear the fixed Buy / Sell bar at the bottom of the trade page. */
+@media (max-width: 850px) {
+  .driver-checklist.elysia-checklist {
+    --driver-checklist-offset-y: 84px;
+  }
+}
+.elysia-checklist .driver-checklist-launcher {
+  background-color: #1a1a1a;
+  border-color: #333;
+  color: #eee;
+  font-size: 13px;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.5);
+}
+.elysia-checklist .driver-checklist-launcher:hover {
+  background-color: #262626;
+}
+.elysia-checklist .driver-checklist-launcher-count {
+  color: #a0a0a0;
+}
+.elysia-checklist .driver-checklist-panel {
+  background-color: #121212;
+  border-color: #222;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.5);
+}
+.elysia-checklist .driver-checklist-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.elysia-checklist .driver-checklist-description,
+.elysia-checklist .driver-checklist-progress-text,
+.elysia-checklist .driver-checklist-item-description {
+  color: #808080;
+}
+.elysia-checklist .driver-checklist-close-btn {
+  color: #808080;
+}
+.elysia-checklist .driver-checklist-close-btn:hover,
+.elysia-checklist .driver-checklist-close-btn:focus-visible {
+  color: #eee;
+}
+.elysia-checklist .driver-checklist-progress-bar {
+  background-color: #262626;
+}
+.elysia-checklist .driver-checklist-item-trigger {
+  color: #eee;
+}
+.elysia-checklist
+  .driver-checklist-item:has(
+    button.driver-checklist-item-trigger:hover,
+    .driver-checklist-item-trigger:focus-visible
+  ) {
+  background-color: #1a1a1a;
+}
+.elysia-checklist .driver-checklist-check {
+  border-color: #444;
+}
+.elysia-checklist .driver-checklist-item-done .driver-checklist-item-title {
+  color: #808080;
+}

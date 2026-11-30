@@ -1,0 +1,626 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.18 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.18 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.6 0.19 270);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.25 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.25 0 0);
+  --accent-foreground: oklch(0.95 0 0);
+  /* Brand red (2026 refresh): #f15044. Drives every "negative / sell-side"
+     surface via --destructive — Sell/Short tab + CTA, order-book asks, negative
+     PnL. Unlike the buy side there is a single red (tab and CTA share it). */
+  --destructive: oklch(0.652 0.199 28.1);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.25 0 0);
+  --input: oklch(0.25 0 0);
+  --ring: oklch(0.6 0.19 270);
+  /* Brand green (2026 refresh): mint/teal #0dbb92 — the primary "positive /
+     buy-side" color driving order-book bids, Last Price, positive PnL, slider,
+     tab text/tint, and the order CTA via --success. A brighter accent mint
+     (#24ffcc) is used in exactly ONE place — the active Buy/Long tab outline —
+     and is hardcoded there, not tokenised. Chart candles keep their own
+     hardcoded TradingView teal (#26a69a) and are intentionally not tied here. */
+  --success: oklch(0.705 0.139 169.6);
+  --success-foreground: oklch(0.95 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.25rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.245 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.77 0.15 270);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.77 0.15 270);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+  *::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Thin scrollbar for specific containers (overrides global hidden scrollbar) */
+.scrollbar-thin {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: oklch(0.35 0 0) transparent; /* Firefox: thumb / track */
+  -ms-overflow-style: auto; /* IE/Edge */
+}
+.scrollbar-thin::-webkit-scrollbar {
+  display: block;
+  width: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0 0);
+  border-radius: 2px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.45 0 0);
+}
+
+/* Landing pages motion (List a project / Whitelabel, Design motion SPEC).
+   Only opacity and transform move. Every effect ends in the element's normal
+   resting state, so with reduced motion the final state shows at once. */
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--landing-rise, 4px));
+  }
+}
+@keyframes landing-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes landing-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* M1: form feedback (field errors, send error, sent card). */
+.landing-rise {
+  animation: landing-rise var(--landing-duration, 150ms)
+    cubic-bezier(0.2, 0, 0, 1) both;
+}
+.landing-pop {
+  animation: landing-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) 100ms both;
+}
+
+/* M2: section reveal. useReveal() arms the section (items hide at once, with
+   no transition) and later marks items shown (they fade up). */
+[data-reveal-armed] [data-reveal][data-reveal-shown] {
+  transition:
+    opacity 400ms cubic-bezier(0.2, 0, 0, 1),
+    transform 400ms cubic-bezier(0.2, 0, 0, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal-armed] [data-reveal]:not([data-reveal-shown]) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+@media (max-width: 850px) {
+  [data-reveal-armed] [data-reveal][data-reveal-shown] {
+    transition-duration: 300ms;
+  }
+  [data-reveal-armed] [data-reveal]:not([data-reveal-shown]) {
+    transform: translateY(8px);
+  }
+}
+
+/* M3: hero orbit markers, each turning around the ring centre. */
+.landing-orbit-dot {
+  transform-box: view-box;
+  transform-origin: 864px 680px;
+  /* Duration comes from a variable: a layered utility can't beat this
+     unlayered shorthand. */
+  animation: landing-orbit var(--orbit-duration, 120s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-rise,
+  .landing-pop,
+  .landing-orbit-dot {
+    animation: none !important;
+  }
+  [data-reveal-armed] [data-reveal] {
+    transition: none !important;
+  }
+  [data-reveal-armed] [data-reveal]:not([data-reveal-shown]) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Art motion (PR B), from Design: el-design/dev/list-whitelabel-motion/art/
+   motion.css (the 5s replay block left out, Design OK 11/27). Used by
+   components/landing/animated-art.tsx. */
+/* Art motion (PR B) for the List a project / Whitelabel illustrations.
+   Wrapper: <div class="am" data-am="..."> containing the base <img> (or <picture>) and the inline parts <svg>
+   on top at the same size.
+     no attribute     -> rest: everything is in its final place (JS off, reduced motion)
+     data-am="armed"  -> below-fold art waits: parts that come in are held at their start state
+     data-am="play"   -> plays once
+   Hero art is never armed: its rest state is the final picture, so first paint is unchanged.
+   Only opacity, transform and stroke-dashoffset move. */
+
+.am {
+  position: relative;
+}
+.am > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* -- overlays that are invisible at rest (hero only) -- */
+.am-trail {
+  stroke-dasharray: 0.14 2;
+  stroke-dashoffset: 0.14;
+  opacity: 0;
+}
+.am-flash {
+  opacity: 0;
+}
+
+/* -- start states while armed -- */
+[data-am="armed"] .am-ring {
+  opacity: 0;
+  transform: scale(0.8);
+}
+[data-am="armed"] .am-drop {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+[data-am="armed"] .am-slide {
+  transform: translate(var(--dx), var(--dy));
+}
+[data-am="armed"] .am-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-am="armed"] .am-dial {
+  transform: matrix(0.866, 0.5, 0, 1, 0, 0) rotate(-90deg)
+    matrix(1.1547, -0.5774, 0, 1, 0, 0);
+}
+
+.am-ring,
+.am-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Dial spokes turn in the plane of the vault door (isometric left face, 30 deg). Centre of the dial. */
+.am-dial {
+  transform-box: view-box;
+  transform-origin: 158.06px 88.56px;
+}
+
+/* -- play -- */
+[data-am="play"] .am-lift {
+  animation: am-lift 500ms cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms) both;
+}
+[data-am="play"] .am-trail {
+  animation: am-trail 400ms cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms) both;
+}
+[data-am="play"] .am-flash {
+  animation: am-flash 300ms ease-out var(--d, 0ms) both;
+}
+[data-am="play"] .am-pulse {
+  animation: am-pulse 300ms cubic-bezier(0.2, 0, 0, 1) var(--d, 0ms) both;
+}
+[data-am="play"] .am-ring {
+  animation: am-ring 500ms cubic-bezier(0.2, 0, 0, 1) var(--d, 0ms) both;
+}
+[data-am="play"] .am-drop {
+  animation: am-drop 400ms cubic-bezier(0.2, 0, 0, 1) var(--d, 0ms) both;
+}
+[data-am="play"] .am-slide {
+  animation: am-slide 600ms cubic-bezier(0.2, 0, 0, 1) var(--d, 0ms) both;
+}
+[data-am="play"] .am-draw {
+  stroke-dasharray: 1;
+  animation: am-draw var(--dur, 600ms) cubic-bezier(0.4, 0, 0.2, 1)
+    var(--d, 0ms) both;
+}
+[data-am="play"] .am-dial {
+  animation: am-dial 700ms cubic-bezier(0.3, 1.3, 0.5, 1) var(--d, 0ms) both;
+}
+
+@keyframes am-lift {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes am-trail {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0.14;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes am-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes am-pulse {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: scale(1.8);
+  }
+}
+@keyframes am-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes am-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes am-slide {
+  from {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+@keyframes am-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes am-dial {
+  from {
+    transform: matrix(0.866, 0.5, 0, 1, 0, 0) rotate(-90deg)
+      matrix(1.1547, -0.5774, 0, 1, 0, 0);
+  }
+  to {
+    transform: matrix(0.866, 0.5, 0, 1, 0, 0) rotate(0deg)
+      matrix(1.1547, -0.5774, 0, 1, 0, 0);
+  }
+}
+
+/* -- step-4 arc trail: invisible at rest and on the first play; runs in the loop -- */
+.am-trail2 {
+  stroke-dasharray: 0.14 2;
+  stroke-dashoffset: 0.14;
+  opacity: 0;
+}
+
+/* -- loop (희수 11/27: the 5s replay felt choppy, loop it instead) --
+   After the first play ends, set data-am="loop": every part moves continuously, ease-in-out, and each cycle
+   starts and ends on the final picture, so the loop has no seam. Pause it while out of view (animation-play-state: paused).
+   List hero uses data-am="loop-disc": the disc only. Its trails and chip flashes stay first-play only (Marketing 11/27). */
+[data-am="loop-disc"] .am-lift {
+  animation: am-float 3.2s ease-in-out infinite;
+}
+[data-am="loop"] .am-trail {
+  animation: am-trail-loop 4.8s linear var(--d, 0ms) infinite;
+}
+[data-am="loop"] .am-pulse {
+  animation: am-pulse-loop 4.8s ease-in-out var(--d, 0ms) infinite;
+}
+[data-am="loop"] .am-flash {
+  animation: am-breathe 4.8s ease-in-out infinite;
+}
+[data-am="loop"] .am-ring {
+  animation: am-ring-loop 3s ease-in-out var(--d, 0ms) infinite;
+}
+[data-am="loop"] .am-drop {
+  animation: am-float 3s ease-in-out infinite;
+}
+[data-am="loop"] .am-slide {
+  animation: am-nudge-loop 4s ease-in-out var(--d, 0ms) infinite;
+}
+[data-am="loop"] .am-fill {
+  stroke-dasharray: 1;
+  animation: am-shrink-loop 4s ease-in-out var(--d, 0ms) infinite;
+}
+[data-am="loop"] .am-trail2 {
+  animation: am-trail-loop 3s linear infinite;
+}
+[data-am="loop"] .am-dial {
+  animation: am-dial-loop 4s cubic-bezier(0.3, 1.3, 0.5, 1) infinite;
+}
+[data-am="loop"] .am-sign {
+  stroke-dasharray: 1;
+  animation: am-sign-loop 4.5s ease-in-out -1.9s infinite;
+} /* starts in its hold, on the final picture */
+
+@keyframes am-float {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes am-trail-loop {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0.14;
+  }
+  30% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes am-pulse-loop {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+  9% {
+    transform: scale(1.6);
+  }
+}
+@keyframes am-breathe {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+@keyframes am-ring-loop {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.55;
+  }
+}
+@keyframes am-nudge-loop {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translate(calc(var(--dx) * 0.3), calc(var(--dy) * 0.3));
+  }
+}
+@keyframes am-shrink-loop {
+  0%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dashoffset: 0.3;
+  }
+}
+@keyframes am-dial-loop {
+  0% {
+    transform: matrix(0.866, 0.5, 0, 1, 0, 0) rotate(-90deg)
+      matrix(1.1547, -0.5774, 0, 1, 0, 0);
+  }
+  25%,
+  100% {
+    transform: matrix(0.866, 0.5, 0, 1, 0, 0) rotate(0deg)
+      matrix(1.1547, -0.5774, 0, 1, 0, 0);
+  }
+}
+@keyframes am-sign-loop {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  40%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+/* -- f-pulse ticks (11/27): turn in the plane of the blue ring (iso floor, 30 deg). Centre of the ring. -- */
+.am-spin {
+  transform-box: view-box;
+  transform-origin: 181.33px 55.84px;
+}
+[data-am="armed"] .am-spin {
+  transform: scale(1, 0.5774) rotate(-90deg) scale(1, 1.7321);
+}
+[data-am="play"] .am-spin {
+  animation: am-spin-in 900ms cubic-bezier(0.3, 1.2, 0.5, 1) var(--d, 0ms) both;
+}
+[data-am="loop"] .am-spin {
+  animation: am-spin-loop 12s linear infinite;
+}
+@keyframes am-spin-in {
+  from {
+    transform: scale(1, 0.5774) rotate(-90deg) scale(1, 1.7321);
+  }
+  to {
+    transform: scale(1, 0.5774) rotate(0deg) scale(1, 1.7321);
+  }
+}
+@keyframes am-spin-loop {
+  from {
+    transform: scale(1, 0.5774) rotate(0deg) scale(1, 1.7321);
+  }
+  to {
+    transform: scale(1, 0.5774) rotate(360deg) scale(1, 1.7321);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am [class^="am-"],
+  .am [class*=" am-"] {
+    animation: none !important;
+  }
+  [data-am] .am-ring,
+  [data-am] .am-drop,
+  [data-am] .am-slide,
+  [data-am] .am-dial,
+  [data-am] .am-spin {
+    opacity: 1;
+    transform: none;
+  }
+  [data-am] .am-draw {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* List hero: parts cut out of the base stay hidden until the base has
+   loaded (no transition). animated-art.tsx removes data-am-wait. */
+.am[data-am-wait] > svg {
+  opacity: 0;
+}
+/* Loop paused while the art is out of view (animated-art.tsx). */
+.am[data-am-paused] [class^="am-"],
+.am[data-am-paused] [class*=" am-"] {
+  animation-play-state: paused;
+}
