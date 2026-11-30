@@ -71,18 +71,18 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/candle-api/:path*",
-        destination: `${process.env.NEXT_PUBLIC_CANDLE_API_URL || "https://ohlcv-server-dev.up.railway.app"}/:path*`,
+        destination: `${process.env.NEXT_PUBLIC_CANDLE_API_URL || "http://localhost:8080"}/:path*`,
       },
       // V0-ONLY: campaign (season points) endpoints are served by the
       // testnet campaign service, not the v0 perp API. Env can override;
       // must precede the generic /api rule (first-match-wins).
       {
         source: "/api/campaigns",
-        destination: `${process.env.NEXT_PUBLIC_CAMPAIGN_API_URL || "https://api-server-testnet.up.railway.app"}/api/v1/campaigns`,
+        destination: `${process.env.NEXT_PUBLIC_CAMPAIGN_API_URL || "http://localhost:8080"}/api/v1/campaigns`,
       },
       {
         source: "/api/campaigns/:path*",
-        destination: `${process.env.NEXT_PUBLIC_CAMPAIGN_API_URL || "https://api-server-testnet.up.railway.app"}/api/v1/campaigns/:path*`,
+        destination: `${process.env.NEXT_PUBLIC_CAMPAIGN_API_URL || "http://localhost:8080"}/api/v1/campaigns/:path*`,
       },
       {
         source: "/api/:path*",
