@@ -2,10 +2,8 @@ import { sepolia, giwaSepolia } from "@reown/appkit/networks"
 import { ASSET_IDS } from "@/lib/constants/assets"
 import type { NetworkConfig } from "./network-config.types"
 
-// Testnet-mode network config — selected by the `@network-config` alias when
-// `NEXT_PUBLIC_NETWORK` is unset or anything other than "mainnet" (dev / v0 /
-// local). Everything testnet-specific lives HERE so mainnet bundles never
-// contain these chains or addresses (see network-config.types.ts).
+// Network config for this testnet-only build, reached via the `@network-config`
+// alias (see network-config.types.ts).
 
 export const networkConfig: NetworkConfig = {
   // Order matters: AppKit treats index 0 as the primary network for

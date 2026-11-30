@@ -226,9 +226,8 @@ export function Header() {
   // keeps showing the right balance even when the wallet is currently
   // connected to a different network.
   const selectedPair = useSelectedPair()
-  // Unknown assets fall back to the env's primary chain (Ethereum mainnet
-  // in mainnet mode, Sepolia in testnet) so the read still resolves to
-  // *something* — same behaviour as before the env switch, just per-env.
+  // Unknown assets fall back to the primary chain (Sepolia, the login anchor)
+  // so the read still resolves to *something*.
   const quoteChainId =
     ASSET_ID_TO_CHAIN_ID[selectedPair.quote_currency] ?? PRIMARY_CHAIN_ID
   const quoteTokenAddress =

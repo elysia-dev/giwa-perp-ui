@@ -1,13 +1,6 @@
 import { networkConfig } from "@network-config"
 
-/**
- * Single source of truth for which family of chains this build talks to.
- * This build targets testnet only (Sepolia + Giwa Sepolia). `IS_MAINNET` is
- * kept as a constant `false` so callers that branch testnet/livenet behavior
- * keep compiling without change.
- */
-export const IS_MAINNET = false
-export const NETWORK_MODE = "testnet" as const
+// This build targets testnet only (Sepolia + Giwa Sepolia).
 
 /**
  * Chain id used as a fallback / "primary" anchor when an asset doesn't have

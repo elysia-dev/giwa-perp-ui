@@ -85,10 +85,9 @@ export function useAuth() {
       const timestamp = serverNow() - 1_000
 
       // 2. Build the byte-exact EIP-191 message. `LOGIN_CHAIN_ID` is a
-      // build-time constant bound to the backend env (mainnet → 1, testnet →
-      // 11155111) — NOT the wallet's connected chain. The blank lines are
-      // part of the signed bytes; any drift → server recovers a different
-      // address → 401.
+      // build-time constant bound to the backend env (testnet → 11155111) —
+      // NOT the wallet's connected chain. The blank lines are part of the
+      // signed bytes; any drift → server recovers a different address → 401.
       const message = buildLoginMessage(LOGIN_CHAIN_ID, timestamp)
 
       // 3. Sign with EIP-191 `personal_sign`. wagmi's `signMessage(string)`

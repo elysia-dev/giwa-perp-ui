@@ -21,9 +21,9 @@ export interface NetworkConfig {
    *  single source so the two can never disagree. Order matters: AppKit
    *  treats index 0 as the primary network for SSR/cookie-state. */
   appKitNetworks: [AppKitNetwork, ...AppKitNetwork[]]
-  /** AppKit's initial network (mainnet ↔ Sepolia). */
+  /** AppKit's initial network (Sepolia, the login anchor). */
   defaultNetwork: AppKitNetwork
-  /** Fallback / "primary" anchor chain id (Ethereum mainnet ↔ Sepolia). */
+  /** Fallback / "primary" anchor chain id (Sepolia). */
   primaryChainId: number
   /** ElysiaPerp proxy + default collateral token per chain. */
   contracts: Record<number, ChainContracts>

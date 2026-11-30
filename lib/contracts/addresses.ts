@@ -3,11 +3,9 @@ import { ASSET_IDS } from "@/lib/constants/assets"
 
 // Facade over the env-selected network config (`@network-config` — see
 // lib/config/network-config.types.ts for the alias mechanism). This module
-// keeps the same public API the rest of the app always imported; only the
-// SOURCE of the data moved: instead of `IS_MAINNET ? A : B` ternaries that
-// shipped both environments' chain registries in every bundle, the data now
-// comes from whichever config file the build selected — a mainnet bundle
-// physically contains zero testnet configuration.
+// keeps the same public API the rest of the app always imported; the data
+// comes from the network config the build selected via the `@network-config`
+// alias.
 
 export type {
   ChainContracts,

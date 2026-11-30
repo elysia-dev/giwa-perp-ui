@@ -71,9 +71,9 @@ interface Props {
 /**
  * Collateral (deposit token) picker — Figma node 2236-1528. Lists every
  * ecosystem's collateral token; a token is selectable only when the current
- * market's base actually has a live pair quoted in it (so on mainnet, where
- * only EL pairs exist, EL is the sole live option and the rest read "Soon").
- * Selecting a live collateral routes to the same base market under that quote.
+ * market's base actually has a live pair quoted in it, so tokens without a
+ * live pair read "Soon". Selecting a live collateral routes to the same base
+ * market under that quote.
  */
 export function CollateralSelectorDialog({ trigger }: Props) {
   const router = useRouter()

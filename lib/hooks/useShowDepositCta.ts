@@ -39,8 +39,7 @@ export function useShowDepositCta(): boolean {
 
 export type DepositCtaKind = "deposit" | "get-el"
 
-// EL on the chain that hosts it (Ethereum mainnet / Sepolia), the wallet token
-// the deposit flow pulls from.
+// EL on the chain that hosts it, the wallet token the deposit flow pulls from.
 const EL_CHAIN_ID = ASSET_ID_TO_CHAIN_ID[ASSET_IDS.EL]
 const EL_TOKEN =
   EL_CHAIN_ID != null ? getTokenAddress(EL_CHAIN_ID, ASSET_IDS.EL) : undefined

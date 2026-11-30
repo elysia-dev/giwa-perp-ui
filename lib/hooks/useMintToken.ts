@@ -12,10 +12,8 @@ import { PRIMARY_CHAIN_ID } from "@/lib/constants/network"
 
 /**
  * Mints a MockToken to a wallet. Defaults to the EL collateral token on
- * the env's primary chain (Sepolia in testnet mode, Ethereum mainnet in
- * mainnet mode); pass `token` to mint another collateral (multi-token,
- * ELP-133) and `chainId` to mint on a different chain (multi-chain,
- * ELP-230).
+ * the primary chain (Sepolia); pass `token` to mint another collateral
+ * (multi-token) and `chainId` to mint on a different chain (multi-chain).
  *
  * `chainId` is also forwarded to the wagmi reads/writes so the hook works
  * even when the connected wallet is currently on a different network than

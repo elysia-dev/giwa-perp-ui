@@ -15,7 +15,6 @@
  */
 
 import { networkConfig } from "@network-config"
-import { IS_MAINNET } from "@/lib/constants/network"
 
 export type ExtendedMarketCategory =
   | "major"
@@ -38,9 +37,6 @@ export interface ExtendedMarket {
    *  clickable and tradable. For markets live on the server that we don't
    *  want to ANNOUNCE yet. */
   displaySoon?: boolean
-  /** Listed only on testnet builds (dev/v0) — hidden entirely on mainnet
-   *  (staging/prod), not even as a "Soon" teaser. */
-  testnetOnly?: boolean
 }
 
 export interface Ecosystem {
@@ -69,8 +65,7 @@ const ALL_ECOSYSTEMS: Ecosystem[] = [
     name: "Elysia",
     collateralToken: "EL",
     // Elysia brand blue #0273D5 — drives the header collateral accent line
-    // (Figma 2254-2711). EL is the only live collateral on mainnet, so this is
-    // the accent users actually see today.
+    // (Figma 2254-2711).
     color: "oklch(0.557 0.173 253.4)",
     logo: "/icons/collateral_logos/el.svg",
     quoteAssetId: 5382,
@@ -82,11 +77,8 @@ const ALL_ECOSYSTEMS: Ecosystem[] = [
     // USDC brand blue #2775CA.
     color: "oklch(0.55 0.14 255)",
     logo: "/icons/tokens/usdc.svg",
-    // USDC rail is testnet-only: MockUSDC on Giwa Sepolia (asset_id 3408,
-    // server ELP-400, quotes BTC-PERP-USDC). No mainnet deployment →
-    // undefined keeps it "Soon" in mainnet mode, same gate as ARB.
-    // Env-gated rail: MockUSDC on Giwa Sepolia (asset 3408) in testnet mode;
-    // absent on mainnet → "Soon". See ecosystemQuoteAssetIds in @network-config.
+    // MockUSDC on Giwa Sepolia (asset_id 3408, quotes BTC-PERP-USDC). See
+    // ecosystemQuoteAssetIds in @network-config.
     quoteAssetId: networkConfig.ecosystemQuoteAssetIds.usdc,
   },
   {
@@ -479,7 +471,6 @@ const ALL_EXTENDED_MARKETS: ExtendedMarket[] = [
     change24h: "+0.00",
     volume24h: "-",
     available: true,
-    testnetOnly: true,
   },
   {
     symbol: "EUR-USD",
@@ -640,12 +631,5 @@ const ALL_EXTENDED_MARKETS: ExtendedMarket[] = [
   },
 ]
 
-/**
- * The catalog the UI actually lists. `testnetOnly` entries (USDKRW while it
- * exists only on the dev server) are stripped from mainnet builds
- * (staging/prod) entirely — hiding at the source keeps every consumer
- * (selector rows, tabs, symbol lookups) consistent.
- */
-export const EXTENDED_MARKETS: ExtendedMarket[] = ALL_EXTENDED_MARKETS.filter(
-  (m) => !m.testnetOnly || !IS_MAINNET
-)
+/** The catalog the UI actually lists. */
+export const EXTENDED_MARKETS: ExtendedMarket[] = ALL_EXTENDED_MARKETS
