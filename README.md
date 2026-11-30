@@ -28,36 +28,23 @@ pnpm dev
 
 Open http://localhost:3000.
 
-No environment variables are required to boot — sensible defaults are used, and
-wallet/analytics features simply stay inert until configured.
+The repo ships committed public testnet defaults (`.env.development`), so
+`pnpm dev` runs against the live Giwa testnet out of the box — the trade
+experience (chart, order book, market data) renders immediately and the wallet
+connects. Connect a wallet to deposit and place orders. No setup required.
 
-### What runs without a backend
-
-Some pages are **self-contained** and render fully with just `pnpm dev`:
-
-| Route | Standalone? | Notes |
-|-------|-------------|-------|
-| `/list-a-project` | ✅ Yes | Project listing inquiry page + form |
-| `/whitelabel` | ✅ Yes | Whitelabel inquiry page + form |
-| `/trade`, `/trade/[market]` | ⚠️ No | Needs the trading backend (REST + WebSocket); without it, shows a "servers unavailable" screen |
-| `/pools`, `/stats`, `/points`, `/staking`, `/get-el` | ⚠️ No | Backend-dependent data |
-
-Wallet connection, deposits, and order placement require a configured RPC,
-wallet project id, and a running backend.
+The `/list-a-project` and `/whitelabel` pages are fully self-contained and
+render even when the backend is unavailable.
 
 ## Environment
 
-Copy the example file and fill in what you need:
-
-```bash
-cp .env.example .env.local
-```
-
-All variables are documented in [`.env.example`](./.env.example). Highlights:
+`.env.development` (committed) holds non-secret public testnet defaults, so no
+setup is needed to run. To override a value or add server-only secrets, create a
+`.env.local` (git-ignored); every variable is documented in
+[`.env.example`](./.env.example). Highlights:
 
 - `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CANDLE_API_URL` — trading backend endpoints
 - `NEXT_PUBLIC_REOWN_PROJECT_ID` — wallet (Reown/WalletConnect) project id
-- `NEXT_PUBLIC_ARBITRUM_SEPOLIA_RPC_URL` — RPC endpoint (falls back to the public one)
 - `SES_ACCESS_KEY_ID`, `SES_SECRET_ACCESS_KEY` — **server-only** secrets for the
   contact form; when unset the form fails closed (no mail is sent)
 
